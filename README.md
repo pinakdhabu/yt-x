@@ -1,211 +1,305 @@
-# 🎥 YT-X Terminal
+# 🎥 YT-X Terminal Browser
 
-**Browse YouTube from your Windows terminal!**
+**Cross-platform YouTube terminal browser for Windows & Mac**
 
-A lightweight command-line YouTube browser that lets you search for videos and play them directly from your terminal.
+Inspired by [Benexl/yt-x](https://github.com/Benexl/yt-x) - A powerful YouTube browser that runs entirely in your terminal, supporting Windows, macOS, and Linux.
 
 ## ✨ Features
 
-- 🔍 **Search Videos**: Search YouTube directly from terminal
-- 📺 **Browse Results**: View video titles, channels, and descriptions
-- ▶️ **Quick Play**: Open videos in your default browser with a single keystroke
-- 🎨 **Clean Interface**: Beautiful terminal UI with emojis
-- ⚡ **Fast & Lightweight**: No heavy GUI, just terminal efficiency
-- 🪟 **Windows Optimized**: Designed specifically for Windows terminals
+- 🔍 **Video Search**: Search YouTube directly from your terminal
+- 🔥 **Trending Videos**: Browse what's trending
+- 📺 **Saved Channels**: Bookmark your favorite channels
+- 💾 **Saved Videos**: Watch later functionality
+- 📋 **Custom Playlists**: Create and manage playlists
+- 🕒 **Watch History**: Track your viewing history
+- ⚙️ **Configurable**: Customize player, quality, and more
+- 📥 **Download Support**: Download videos and audio
+- 🎵 **Audio Only Mode**: Listen to music without video
+- 🚫 **SponsorBlock**: Skip sponsored segments automatically
+- 🌐 **Cross-platform**: Works on Windows, macOS, and Linux
 
-## 🚀 Quick Start
+## 📥 Installation
 
 ### Prerequisites
 
-- Python 3.7 or higher
-- Windows OS
-- YouTube Data API key (free)
+Install these dependencies first:
 
-### Installation
+1. **Python 3.7+** - [Download](https://www.python.org/downloads/)
+2. **yt-dlp** - YouTube downloader
+   ```bash
+   # Windows
+   pip install yt-dlp
+   
+   # Mac
+   brew install yt-dlp
+   
+   # Linux
+   pip3 install yt-dlp
+   ```
 
-1. **Clone the repository**:
+3. **Video Player** (choose one):
+   - **mpv** (recommended)
+     - Windows: Download from [mpv.io](https://mpv.io/installation/)
+     - Mac: `brew install mpv`
+     - Linux: `sudo apt install mpv`
+   
+   - **VLC**
+     - Download from [videolan.org](https://www.videolan.org/vlc/)
+
+4. **ffmpeg** (optional but recommended)
+   - Windows: [ffmpeg.org](https://ffmpeg.org/download.html)
+   - Mac: `brew install ffmpeg`
+   - Linux: `sudo apt install ffmpeg`
+
+### Quick Install
+
+#### Windows
+
+```cmd
+git clone https://github.com/pinakdhabu/yt-x.git
+cd yt-x
+install.bat
+```
+
+#### Mac / Linux
+
 ```bash
 git clone https://github.com/pinakdhabu/yt-x.git
 cd yt-x
+chmod +x install.sh
+./install.sh
 ```
 
-2. **Install dependencies**:
+### Manual Install
+
 ```bash
-pip install -r requirements.txt
-```
+# Clone repository
+git clone https://github.com/pinakdhabu/yt-x.git
+cd yt-x
 
-3. **Get YouTube API Key** (Free):
-   - Go to [Google Cloud Console](https://console.cloud.google.com/)
-   - Create a new project
-   - Enable YouTube Data API v3
-   - Create credentials (API Key)
-   - Copy your API key
-
-4. **Configure API Key**:
-   - Open `yt_x.py`
-   - Replace `YOUR_YOUTUBE_API_KEY_HERE` with your actual API key
-   ```python
-   API_KEY = "your_actual_api_key_here"
-   ```
-
-5. **Run the application**:
-```bash
+# Run directly
 python yt_x.py
+
+# Or make it executable (Mac/Linux)
+chmod +x yt_x.py
+./yt_x.py
 ```
 
-## 🎮 How to Use
+## 🚀 Usage
 
-1. **Start the application**:
-   ```bash
-   python yt_x.py
-   ```
+### Basic Commands
 
-2. **Search for videos**:
-   - Select option `[1]`
-   - Enter your search query
-   - Browse the results
+```bash
+# Launch the UI
+yt-x
 
-3. **Play a video**:
-   - Select option `[2]`
-   - Enter the number of the video you want to watch
-   - Video opens in your default browser
+# Edit configuration
+yt-x -e
 
-4. **Clear screen**:
-   - Select option `[3]` to refresh the display
+# Change player
+yt-x --player mpv
+yt-x --player vlc
 
-5. **Exit**:
-   - Select option `[4]` or press `Ctrl+C`
+# Show version
+yt-x -v
 
-## 📸 Screenshots
-
-```
-    ╔═══════════════════════════════════════════╗
-    ║                                           ║
-    ║           🎥  YT-X Terminal  🎥          ║
-    ║                                           ║
-    ║      YouTube Browser for Windows          ║
-    ║                                           ║
-    ╚═══════════════════════════════════════════╝
-
-----------------------------------------------------------------------
-Options:
-  [1] 🔍 Search videos
-  [2] ▶️  Play video (enter number from results)
-  [3] 🔄 Clear screen
-  [4] ❌ Exit
-----------------------------------------------------------------------
+# Show help
+yt-x --help
 ```
 
-## 🔑 Getting YouTube API Key (Detailed)
+### Interactive Menu
 
-### Step 1: Create Google Cloud Project
-1. Visit [Google Cloud Console](https://console.cloud.google.com/)
-2. Click "Select a project" → "New Project"
-3. Enter project name → Click "Create"
-
-### Step 2: Enable YouTube Data API
-1. Go to "APIs & Services" → "Library"
-2. Search for "YouTube Data API v3"
-3. Click on it → Click "Enable"
-
-### Step 3: Create API Key
-1. Go to "APIs & Services" → "Credentials"
-2. Click "Create Credentials" → "API Key"
-3. Copy your API key
-4. (Optional) Click "Restrict Key" to secure it
-
-### Step 4: Add to Application
-1. Open `yt_x.py` in a text editor
-2. Find the line: `API_KEY = "YOUR_YOUTUBE_API_KEY_HERE"`
-3. Replace with: `API_KEY = "your_actual_key_here"`
-4. Save the file
-
-## 🛠️ Technology Stack
-
-- **Language**: Python 3.7+
-- **API**: YouTube Data API v3
-- **Libraries**:
-  - `google-api-python-client` - YouTube API integration
-  - `webbrowser` - Open videos in browser
-  - Built-in modules for terminal interface
-
-## 📁 Project Structure
+Once launched, you'll see:
 
 ```
-yt-x/
-├── yt_x.py           # Main application
-├── requirements.txt   # Python dependencies
-├── .gitignore        # Git ignore file
-└── README.md         # Documentation
+╔═══════════════════════════════════════════════════════════╗
+║                                                           ║
+║              🎥  YT-X Terminal Browser  🎥              ║
+║                                                           ║
+║          Windows & Mac YouTube Terminal Browser          ║
+║                  Inspired by Benexl/yt-x                 ║
+║                                                           ║
+╚═══════════════════════════════════════════════════════════╝
+
+────────────────────────────────────────────────────────────
+Main Menu:
+  [1]  🔍 Search Videos
+  [2]  🔥 Trending Videos
+  [3]  📺 Saved Channels
+  [4]  💾 Saved Videos
+  [5]  📋 Custom Playlists
+  [6]  🕒 Watch History
+  [7]  ⚙️  Settings
+  [8]  📥 Download Video
+  [9]  ℹ️  Check Dependencies
+  [0]  ❌ Exit
+────────────────────────────────────────────────────────────
 ```
 
 ## ⚙️ Configuration
 
-### Modify Search Results Count
-In `yt_x.py`, change:
-```python
-MAX_RESULTS = 10  # Change to desired number (max 50)
+Configuration file location:
+- Windows: `C:\Users\<username>\.config\yt-x\config.json`
+- Mac/Linux: `~/.config/yt-x/config.json`
+
+### Default Configuration
+
+```json
+{
+  "player": "mpv",
+  "max_results": 20,
+  "quality": "best",
+  "download_path": "~/Downloads",
+  "preferred_browser": "chrome",
+  "use_sponsorblock": true,
+  "audio_only": false
+}
 ```
 
-### Change API Key Location
-For security, you can use environment variables:
+### Quality Options
 
-```python
-import os
-API_KEY = os.getenv('YOUTUBE_API_KEY')
+- `best` - Best quality available
+- `1080p` - Full HD
+- `720p` - HD
+- `480p` - SD
+- `worst` - Lowest quality (saves bandwidth)
+
+## 📁 File Structure
+
+```
+~/.config/yt-x/
+├── config.json              # Configuration
+├── history.json             # Watch history
+├── saved_channels.json      # Bookmarked channels
+├── saved_videos.json        # Saved for later
+└── custom_playlists.json    # Your playlists
 ```
 
-Then set in Windows:
-```cmd
-set YOUTUBE_API_KEY=your_api_key_here
+## 🎯 Features in Detail
+
+### Search Videos
+- Search by keywords
+- View title, uploader, duration, views
+- Play, save, or download results
+
+### Saved Channels
+- Bookmark favorite channels
+- Quick access to channel content
+
+### Saved Videos
+- Watch later functionality
+- Persistent across sessions
+
+### Download Manager
+- Download videos in various qualities
+- Audio-only downloads (MP3)
+- Automatic SponsorBlock integration
+
+### Watch History
+- Tracks last 100 videos watched
+- Timestamps included
+
+## 🔧 Advanced Usage
+
+### MPV Configuration
+
+Create `~/.config/mpv/mpv.conf`:
+
+```conf
+# Quality
+ytdl-format=bestvideo[height<=1080]+bestaudio/best
+
+# Hardware acceleration
+hwdec=auto
+vo=gpu
+
+# Sponsorblock (requires mpv script)
+# Download from: https://github.com/po5/mpv_sponsorblock
+```
+
+### VLC Configuration
+
+VLC will use default settings. Configure through VLC's preferences.
+
+### Environment Variables
+
+```bash
+# Set default editor (for config editing)
+export EDITOR=nano  # or vim, code, notepad, etc.
+
+# Set download path
+export YT_X_DOWNLOAD_PATH="$HOME/Videos"
 ```
 
 ## 🐛 Troubleshooting
 
-### "API key not valid" error
-- Ensure YouTube Data API v3 is enabled in Google Cloud Console
-- Check if API key is correctly copied
-- Verify no extra spaces in the API key string
-
-### "Module not found" error
+### "yt-dlp not found"
 ```bash
-pip install --upgrade -r requirements.txt
+# Install yt-dlp
+pip install yt-dlp
+
+# Or update if already installed
+pip install --upgrade yt-dlp
 ```
 
-### Videos not opening
-- Check your default browser settings
-- Ensure you have an active internet connection
+### "mpv/vlc not found"
+- Ensure player is installed and in PATH
+- On Windows, add installation directory to PATH
+- Try alternative player: `yt-x --player vlc`
 
-## 🎯 Future Enhancements
+### Videos won't play
+- Check internet connection
+- Update yt-dlp: `pip install --upgrade yt-dlp`
+- Try different quality setting
 
-- [ ] Download videos (with youtube-dl integration)
-- [ ] View video statistics (views, likes)
-- [ ] Create and manage playlists
-- [ ] Watch history tracking
-- [ ] Thumbnail preview in terminal (ASCII art)
-- [ ] Audio-only playback option
-- [ ] Trending videos section
-- [ ] Channel subscription management
+### Download errors
+- Ensure ffmpeg is installed
+- Check download path exists and is writable
+- Verify disk space
+
+## 🆚 Comparison with Original yt-x
+
+| Feature | Benexl/yt-x | This (yt-x) |
+|---------|-------------|-------------|
+| Platform | Linux | Windows/Mac/Linux |
+| UI | fzf/rofi | Terminal menu |
+| Language | Bash | Python |
+| Dependencies | Many (fzf, etc.) | Few (yt-dlp, player) |
+| Image Preview | Yes (chafa) | No |
+| Feed Access | Yes | Coming soon |
+| Playlists | Yes | Basic |
+
+## 🎯 Roadmap
+
+- [ ] YouTube feed access
+- [ ] Playlist management
+- [ ] Channel exploration
+- [ ] Subscription import
+- [ ] Interactive selection (like fzf)
+- [ ] Thumbnail preview support
+- [ ] Live stream support
+- [ ] Comments viewing
+- [ ] Video recommendations
 
 ## 🤝 Contributing
 
-Contributions are welcome! To contribute:
+Contributions welcome! Areas needing help:
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+1. Better UI/UX
+2. Image preview support
+3. More features from original yt-x
+4. Bug fixes
+5. Documentation improvements
 
 ## 📜 License
 
-This project is open source and available under the MIT License.
+MIT License - see LICENSE file
 
-## ⚠️ Disclaimer
+## 🙏 Acknowledgments
 
-This tool uses the YouTube Data API and is subject to YouTube's Terms of Service. Please use responsibly and respect YouTube's quota limits.
-
-**Daily API Quota**: Free tier provides 10,000 units per day (approximately 100-300 searches).
+- **Benexl** for the original [yt-x](https://github.com/Benexl/yt-x) that inspired this project
+- **yt-dlp** team for amazing YouTube downloader
+- **mpv** and **VLC** for excellent media players
 
 ## 👤 Author
 
@@ -214,14 +308,14 @@ This tool uses the YouTube Data API and is subject to YouTube's Terms of Service
 - Website: [pinakdhabu.github.io](https://pinakdhabu.github.io)
 - Twitter: [@PinakDhabu](https://twitter.com/PinakDhabu)
 
-## 🙏 Acknowledgments
+## ⚠️ Disclaimer
 
-- YouTube Data API v3 by Google
-- Python community for excellent libraries
-- All contributors and users
+This tool uses yt-dlp and is subject to YouTube's Terms of Service. Use responsibly and respect content creators.
 
 ---
 
 ⭐ **Star this repo if you find it useful!**
 
 💡 **Got ideas?** Open an issue or submit a PR!
+
+📢 **Check out the original**: [Benexl/yt-x](https://github.com/Benexl/yt-x)
